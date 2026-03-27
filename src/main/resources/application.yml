@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: GymTech_Backend
+
+  # Keep this to prevent Docker errors
+  docker:
+    compose:
+      enabled: false
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/gymtech_db?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: kaliagouda12
+    password: nitro
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQL8Dialect
+
+server:
+  port: 9090
+
+jwt:
+  secret: 404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970
+  expiration: 86400000
